@@ -18,6 +18,7 @@ from app.models import ProviderCredential
 MANAGED = {
     "abusech_auth_key": "abuse.ch Auth-Key (ThreatFox + URLhaus)",
     "otx_api_key": "AlienVault OTX API key",
+    "virustotal_api_key": "VirusTotal API key",
     "opencti_url": "OpenCTI URL",
     "opencti_token": "OpenCTI API token",
     "anthropic_api_key": "Anthropic API key",

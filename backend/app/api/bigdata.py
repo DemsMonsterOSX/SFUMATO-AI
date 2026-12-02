@@ -84,6 +84,12 @@ def demo_funnel():
             "raw_precision": raw["precision"], "precision": kept["precision"], "attacks_missed": a["attack_windows_missed_by_concentrated"]}
 
 
+@router.get("/integrations", summary="What the platform plugs into, with an honest status per item: live here, connector needing a key, compatible but untested, or roadmap")
+def integrations():
+    from app.services import integrations as lib
+    return {"items": lib.catalog()}
+
+
 @router.get("/scalability", summary="Measured scalability: Spark executors, Kafka scorers, API concurrency (ml/scale/*.json)")
 @ttl_cache(30)
 def scalability():

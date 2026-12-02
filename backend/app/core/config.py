@@ -51,6 +51,7 @@ class Settings(BaseSettings):
     cti_cache_ttl_seconds: int = 3600
     abusech_auth_key: str | None = None
     otx_api_key: str | None = None
+    virustotal_api_key: str | None = None
     opencti_url: str | None = None
     opencti_token: str | None = None
     cisa_kev_url: str = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -101,7 +102,7 @@ class Settings(BaseSettings):
     repo_dir: str = Field(default_factory=lambda: str(_default_repo_dir()))
     seed_demo_incidents: bool = True
 
-    @field_validator("redis_url", "abusech_auth_key", "otx_api_key", "opencti_url", "opencti_token",
+    @field_validator("redis_url", "abusech_auth_key", "otx_api_key", "virustotal_api_key", "opencti_url", "opencti_token",
                      "anthropic_api_key", "openai_api_key", "ollama_url", "kb_hf_repo", "kb_local_path",
                      "kb_model_cache", "hf_token", "kb_artifact_uri", "ml_artifact_uri", "artifact_signing_key",
                      "google_application_credentials", mode="before")

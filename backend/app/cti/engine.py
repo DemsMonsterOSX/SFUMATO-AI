@@ -32,17 +32,19 @@ from app.cti.base import CTIProvider, ProviderError, ProviderResult, timer, with
 from app.cti.cisa_kev import CisaKEV
 from app.cti.opencti import OpenCTI
 from app.cti.otx import OTX
+from app.cti.virustotal import VirusTotal
 from app.schemas.evidence import ExtractedIndicator
 from app.services.credentials import get_credentials
 
 log = logging.getLogger("sfumato.cti")
 
-PROVIDER_CLASSES: list[type[CTIProvider]] = [OpenCTI, ThreatFox, URLhaus, OTX, CisaKEV]
+PROVIDER_CLASSES: list[type[CTIProvider]] = [OpenCTI, ThreatFox, URLhaus, OTX, VirusTotal, CisaKEV]
 
 NOT_FOUND_FIXTURE = {
     "threatfox": {"query_status": "no_result", "data": "Your search did not yield any results"},
     "urlhaus": {"query_status": "no_results"},
     "otx": {"pulse_info": {"count": 0, "pulses": []}, "validation": []},
+    "virustotal": {"error": {"code": "NotFoundError"}},
     "cisa_kev": {"catalogVersion": "demo-fixture", "match": None},
     "opencti": {"data": {"stixCyberObservables": {"edges": []}, "indicators": {"edges": []}}},
 }
