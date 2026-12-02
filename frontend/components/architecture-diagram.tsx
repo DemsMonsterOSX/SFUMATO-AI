@@ -12,19 +12,21 @@ export function buildDiagram(states: Record<string, NodeState>, labels: Labels):
   return `flowchart TB
   user(["👤 Utilisateur<br/>jury, équipe"]):::ext
   ds[("Dataset public<br/>CSE-CIC-IDS2018")]:::ext
+  cam(["📷 Caméras Meraki MV<br/>lab · MQTT"]):::ext
 
   subgraph app["Application"]
     direction LR
-    dash["<b>sfumato</b><br/>${L("dash", "Dashboard")}<br/><i>Next.js · FastAPI · Caddy</i>"]:::${cls("dash")}
+    dash["<b>sfumato</b><br/>${L("dash", "Dashboard")}<br/><i>Next.js · FastAPI · Caddy · Mosquitto</i>"]:::${cls("dash")}
   end
 
   subgraph stream["Streaming · Kafka + Flink"]
     direction LR
-    k1["<b>kafka-1</b><br/>${L("k1", "broker + stress test")}<br/><i>producteur · contrôleur</i>"]:::${cls("k1")}
-    k2["<b>kafka-2</b><br/>${L("k2", "broker")}<br/><i>scorer · CVE</i>"]:::${cls("k2")}
-    k3["<b>kafka-3</b><br/>${L("k3", "broker")}<br/><i>scorer</i>"]:::${cls("k3")}
-    sc1["<b>scorer-1</b><br/>${L("sc1", "auto")}<br/><i>autoscalé · Spot</i>"]:::${cls("sc1")}
-    sc2["<b>scorer-2</b><br/>${L("sc2", "auto")}<br/><i>autoscalé · Spot</i>"]:::${cls("sc2")}
+    k1["<b>kafka-1</b><br/>${L("k1", "C4")}<br/><i>broker + contrôleur · auto-scaling</i>"]:::${cls("k1")}
+    k3["<b>kafka-3</b><br/>${L("k3", "C4")}<br/><i>broker + contrôleur</i>"]:::${cls("k3")}
+    k4["<b>kafka-4</b><br/>${L("k4", "C4")}<br/><i>broker + contrôleur</i>"]:::${cls("k4")}
+    sc1["<b>scorer-c4-1</b><br/>${L("sc1", "C4")}<br/><i>toujours allumé · 2 processus</i>"]:::${cls("sc1")}
+    sc2["<b>scorer-c4-2</b><br/>${L("sc2", "C4")}<br/><i>autoscalé · Spot</i>"]:::${cls("sc2")}
+    sc3["<b>scorer-c4-3</b><br/>${L("sc3", "C4")}<br/><i>autoscalé · Spot</i>"]:::${cls("sc3")}
     flink["<b>sfumato-flink</b><br/>${L("flink", "Flink")}<br/><i>2 jobs SQL</i>"]:::${cls("flink")}
   end
 
@@ -49,6 +51,7 @@ export function buildDiagram(states: Record<string, NodeState>, labels: Labels):
   end
 
   user -->|HTTPS + connexion| dash
+  cam -->|MQTT TLS 8883| dash
   ds -->|copie| bucket
   dash -->|questions Da Vinci| qwen
   dash -->|logs| elk
@@ -58,15 +61,14 @@ export function buildDiagram(states: Record<string, NodeState>, labels: Labels):
   cve -.->|toutes les 12 h| dash
   lg ==>|rejeu de connexions| k1
   lg -->|Zeek vers Parquet| bucket
-  k1 ---|réplication x3| k2
-  k2 --- k3
-  k3 --- k1
-  k1 -.->|retard élevé : démarre| sc1
+  k1 ---|réplication x3| k3
+  k3 --- k4
+  k4 --- k1
+  k1 -->|24 partitions| sc1
   k1 -.->|retard élevé : démarre| sc2
-  sc1 -->|partitions| k2
-  sc2 -->|partitions| k3
+  k1 -.->|retard élevé : démarre| sc3
   k1 -->|conn-events| flink
-  flink -->|alertes| k3
+  flink -->|alertes| k4
   bucket <-->|lecture, écriture| spark
   bucket -->|tables externes| bq
 

@@ -1,0 +1,53 @@
+{
+ "label": "ult_max_w3",
+ "steps": [
+  {
+   "label": "ult_max_w3",
+   "target": 90000,
+   "producers": 36,
+   "produced_per_s": 89221,
+   "consumed_per_s": 89171,
+   "lag_end": 1500,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "ult_max_w3",
+   "target": 100000,
+   "producers": 40,
+   "produced_per_s": 99108,
+   "consumed_per_s": 99058,
+   "lag_end": 1500,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "ult_max_w3",
+   "target": 112000,
+   "producers": 45,
+   "produced_per_s": 110491,
+   "consumed_per_s": 109767,
+   "lag_end": 21920,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "ult_max_w3",
+   "target": 124000,
+   "producers": 48,
+   "produced_per_s": 122413,
+   "consumed_per_s": 117008,
+   "lag_end": 163718,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  }
+ ],
+ "max_kept_up_per_s": 117008,
+ "ceiling": "highest target reached",
+ "step_seconds": 30,
+ "measured_at": "2026-12-02T12:28:48"
+}

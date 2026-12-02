@@ -49,7 +49,8 @@ def offsets(group: str):
         cons.close()
 
 
-SCORER_HOSTS = ("sfumato-kafka-1", "sfumato-kafka-2", "sfumato-kafka-3", "sfumato-scorer-1", "sfumato-scorer-2")   # the last two are the autoscaled workers
+_VMS = ["sfumato-kafka-1", "sfumato-kafka-2", "sfumato-kafka-3", "sfumato-scorer-1", "sfumato-scorer-2"] + [f"sfumato-scorer-c4-{i}" for i in range(1, 4)]
+SCORER_HOSTS = tuple(_VMS) + tuple(f"{v}-2" for v in _VMS if "-c4-" in v)   # "-2": the second scorer process of a worker
 
 
 def scorer_p95() -> float | None:
@@ -73,7 +74,7 @@ def active_scorers() -> int:
 def background_rate() -> float:
     """Flows per second already sent by the regular replay producer (counted in the offsets, so it must be subtracted)."""
     total = 0.0
-    for h in ("sfumato-kafka-1", "sfumato-kafka-2", "sfumato-kafka-3"):
+    for h in ("sfumato-kafka-1", "sfumato-kafka-2", "sfumato-kafka-3", "sfumato-kafka-4"):
         d = c.read_json(f"stream/state/producer-{h}.json")
         if d and time.time() - d.get("updated_at", 0) < 30:
             total += d.get("target_rate", 0)

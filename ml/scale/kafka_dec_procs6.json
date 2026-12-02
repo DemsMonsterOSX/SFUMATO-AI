@@ -1,0 +1,20 @@
+{
+ "label": "dec_procs6",
+ "steps": [
+  {
+   "label": "dec_procs6",
+   "target": 28000,
+   "producers": 12,
+   "produced_per_s": 27712,
+   "consumed_per_s": 20158,
+   "lag_end": 227308,
+   "errors": 0,
+   "kept_up": false,
+   "producer_limited": false
+  }
+ ],
+ "max_kept_up_per_s": 0,
+ "ceiling": "scorers fell behind",
+ "step_seconds": 30,
+ "measured_at": "2026-12-02T11:45:27"
+}

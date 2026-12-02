@@ -1,0 +1,53 @@
+{
+ "label": "dec_c4",
+ "steps": [
+  {
+   "label": "dec_c4",
+   "target": 9600,
+   "producers": 4,
+   "produced_per_s": 9572,
+   "consumed_per_s": 9571,
+   "lag_end": 20,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_c4",
+   "target": 14400,
+   "producers": 6,
+   "produced_per_s": 14357,
+   "consumed_per_s": 14348,
+   "lag_end": 300,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_c4",
+   "target": 19200,
+   "producers": 8,
+   "produced_per_s": 19143,
+   "consumed_per_s": 19142,
+   "lag_end": 40,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_c4",
+   "target": 24000,
+   "producers": 10,
+   "produced_per_s": 23909,
+   "consumed_per_s": 21288,
+   "lag_end": 78840,
+   "errors": 0,
+   "kept_up": false,
+   "producer_limited": false
+  }
+ ],
+ "max_kept_up_per_s": 19142,
+ "ceiling": "scorers fell behind",
+ "step_seconds": 30,
+ "measured_at": "2026-12-02T11:06:05"
+}

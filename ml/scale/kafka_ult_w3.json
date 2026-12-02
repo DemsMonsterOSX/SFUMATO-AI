@@ -1,0 +1,64 @@
+{
+ "label": "ult_w3",
+ "steps": [
+  {
+   "label": "ult_w3",
+   "target": 48000,
+   "producers": 20,
+   "produced_per_s": 47759,
+   "consumed_per_s": 47706,
+   "lag_end": 1600,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "ult_w3",
+   "target": 60000,
+   "producers": 24,
+   "produced_per_s": 59672,
+   "consumed_per_s": 59639,
+   "lag_end": 1000,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "ult_w3",
+   "target": 68000,
+   "producers": 28,
+   "produced_per_s": 67215,
+   "consumed_per_s": 67168,
+   "lag_end": 1412,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "ult_w3",
+   "target": 76000,
+   "producers": 31,
+   "produced_per_s": 75081,
+   "consumed_per_s": 75017,
+   "lag_end": 1918,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "ult_w3",
+   "target": 84000,
+   "producers": 34,
+   "produced_per_s": 83074,
+   "consumed_per_s": 83040,
+   "lag_end": 1018,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  }
+ ],
+ "max_kept_up_per_s": 83040,
+ "ceiling": "highest target reached",
+ "step_seconds": 30,
+ "measured_at": "2026-12-02T12:14:16"
+}

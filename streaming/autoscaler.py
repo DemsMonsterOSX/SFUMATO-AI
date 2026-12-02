@@ -21,6 +21,7 @@ IN_LAG = int(os.environ.get("AUTOSCALE_IN_LAG", "300"))          # messages behi
 OUT_HOLD_S = int(os.environ.get("AUTOSCALE_OUT_HOLD", "20"))     # the backlog must stay high this long
 IN_HOLD_S = int(os.environ.get("AUTOSCALE_IN_HOLD", "240"))      # the backlog must stay low this long
 COOLDOWN_S = int(os.environ.get("AUTOSCALE_COOLDOWN", "90"))     # minimum time between two actions
+BASE = int(os.environ.get("AUTOSCALE_BASE", "3"))                  # scorer VMs that are always on
 WORKERS = [w for w in os.environ.get("AUTOSCALE_WORKERS", "sfumato-scorer-1,sfumato-scorer-2").split(",") if w]
 
 
@@ -100,7 +101,7 @@ def loop(lag_fn, log, write_state, interval: int = 10) -> None:
                 gce.stop(target)
                 events.append({"at": now, "action": "scale_in", "vm": target, "lag": lag})
                 log(f"autoscale: lag {lag} -> stop {target}")
-            write_state("autoscale", {"enabled": True, "lag": lag, "workers": status, "min_scorers": 3, "max_scorers": 3 + len(WORKERS),
+            write_state("autoscale", {"enabled": True, "lag": lag, "workers": status, "min_scorers": BASE, "max_scorers": BASE + len(WORKERS),
                                       "policy": {"out_lag": OUT_LAG, "in_lag": IN_LAG, "out_hold_s": OUT_HOLD_S, "in_hold_s": IN_HOLD_S, "cooldown_s": COOLDOWN_S},
                                       "events": events[-30:], "updated_at": now, "since": c_start})
         except Exception as e:  # noqa: BLE001 - the scaler must never stop because of one failed call

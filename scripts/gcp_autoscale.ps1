@@ -18,7 +18,7 @@ param(
   [string]$Project = "gen-lang-client-0426716352",
   [string]$Zone = "us-central1-a",
   [string]$Bucket = "sfumato-soc-4ab8ab-artifacts",
-  [string]$MachineType = "e2-standard-4",
+  [string]$MachineType = "n2-standard-4",
   [switch]$Yes
 )
 $ErrorActionPreference = "Continue"

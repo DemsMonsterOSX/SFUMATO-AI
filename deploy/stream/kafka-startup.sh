@@ -76,6 +76,12 @@ group.initial.rebalance.delay.ms=3000
 CFG
 chown kafka:kafka /etc/kafka/server.properties
 
+# a new cluster id (rebuilt layout): keep the former logs aside and format again
+if [ -f /var/lib/kafka-logs/meta.properties ] && ! grep -q "cluster.id=$CID" /var/lib/kafka-logs/meta.properties; then
+  systemctl stop kafka 2>/dev/null
+  mv /var/lib/kafka-logs "/var/lib/kafka-logs.old-$(date +%s)" && mkdir -p /var/lib/kafka-logs && chown kafka:kafka /var/lib/kafka-logs
+fi
+
 if [ ! -f /var/lib/kafka-logs/meta.properties ]; then
   sudo -u kafka /opt/kafka/bin/kafka-storage.sh format -t "$CID" -c /etc/kafka/server.properties || fail "kafka-storage format failed"
 fi
@@ -116,7 +122,7 @@ if [ "$ID" = "1" ]; then
     sleep 10
   done
   mk() { /opt/kafka/bin/kafka-topics.sh --bootstrap-server $B --create --if-not-exists --topic "$1" --partitions "$2" --replication-factor $RF --config min.insync.replicas=$MINISR --config retention.ms="$3"; }
-  mk network-flows 6 86400000
+  PARTS=$(attr kafka-partitions); mk network-flows ${PARTS:-6} 86400000
   mk network-flows-dlq 1 604800000
   mk alerts 3 86400000
   mk cve-events 3 604800000
@@ -181,6 +187,36 @@ UNIT
   fi
   if echo ",$ROLES," | grep -q ",$role,"; then
     [ -x $APP/venv/bin/python ] || continue
+    systemctl is-active --quiet $unit || { systemctl enable --now $unit >/dev/null 2>&1; continue; }
+    [ "$CHANGED" = 1 ] && systemctl restart $unit
+  else
+    systemctl is-enabled --quiet $unit 2>/dev/null && systemctl disable --now $unit >/dev/null 2>&1
+  fi
+done
+# several scorer processes on one VM (metadata scorer-procs): instance 1 is sfumato-scorer, the others sfumato-scorer@2..N
+PROCS=$(attr scorer-procs); PROCS=${PROCS:-1}
+echo ",$ROLES," | grep -q ",scorer," || PROCS=1
+if [ ! -f /etc/systemd/system/sfumato-scorer@.service ]; then
+  cat > /etc/systemd/system/sfumato-scorer@.service <<UNIT
+[Unit]
+Description=Sfumato streaming: extra scorer %i
+After=network-online.target
+[Service]
+User=sfstream
+EnvironmentFile=/etc/sfumato-stream.env
+Environment=SCORER_INSTANCE=%i
+WorkingDirectory=$APP/app
+ExecStart=$APP/venv/bin/python -u $APP/app/scorer.py
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target
+UNIT
+  systemctl daemon-reload
+fi
+for i in 2 3 4 5 6 7 8; do
+  unit=sfumato-scorer@$i.service
+  if [ "$i" -le "$PROCS" ] && [ -x $APP/venv/bin/python ]; then
     systemctl is-active --quiet $unit || { systemctl enable --now $unit >/dev/null 2>&1; continue; }
     [ "$CHANGED" = 1 ] && systemctl restart $unit
   else

@@ -1,0 +1,8 @@
+{
+ "_note": "Micro-benchmark of the scorer model alone (HistGradientBoostingClassifier predict_proba, batches of 500 rows, 60,000 rows, model_known.joblib, Python 3.11.2, same requirements), 2 Dec 2026, 3 runs per machine, 1 thread. The model only, not the whole scorer. The L4 VM (g2) was not measured: its Python could not install the requirements.",
+ "machines": [
+  {"vm": "sfumato-flink", "type": "e2-standard-4", "cpu": "AMD EPYC 7B12", "rows_per_s_1_thread_runs": [74593, 75171, 77307], "rows_per_s_1_thread": 75690},
+  {"vm": "sfumato-kafka-2", "type": "n1-standard-4", "cpu": "Intel Xeon 2.30GHz", "rows_per_s_1_thread_runs": [61528, 62035, 62597], "rows_per_s_1_thread": 62053},
+  {"vm": "sfumato-kafka-1", "type": "c4-standard-8", "cpu": "Intel Xeon Platinum 8581C 2.30GHz", "rows_per_s_1_thread_runs": [218502, 224795, 225233], "rows_per_s_1_thread": 222843}
+ ]
+}

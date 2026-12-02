@@ -15,6 +15,8 @@ import time
 from pathlib import Path
 
 HOST = socket.gethostname().split(".")[0]
+if os.environ.get("SCORER_INSTANCE", "1") != "1":  # several scorer processes on one VM: one state entry each
+    HOST += "-" + os.environ["SCORER_INSTANCE"]
 BOOTSTRAP = os.environ.get("BOOTSTRAP", "localhost:9092")
 BUCKET = os.environ.get("BUCKET", "")
 SCENARIO = os.environ.get("SCENARIO", "known")

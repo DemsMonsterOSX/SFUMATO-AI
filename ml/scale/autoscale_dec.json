@@ -1,0 +1,508 @@
+{
+ "rate_target": 80000,
+ "seconds": 330,
+ "producers": 32,
+ "errors": 0,
+ "sent": 26315875,
+ "peak_lag": 1939539,
+ "final_lag": 167,
+ "timeline": [
+  {
+   "t": 5,
+   "produced_per_s": 79849,
+   "consumed_per_s": 41561,
+   "lag": 198164,
+   "producing": true
+  },
+  {
+   "t": 10,
+   "produced_per_s": 80306,
+   "consumed_per_s": 50251,
+   "lag": 349781,
+   "producing": true
+  },
+  {
+   "t": 15,
+   "produced_per_s": 80387,
+   "consumed_per_s": 50210,
+   "lag": 502436,
+   "producing": true
+  },
+  {
+   "t": 20,
+   "produced_per_s": 72134,
+   "consumed_per_s": 38970,
+   "lag": 670940,
+   "producing": true
+  },
+  {
+   "t": 25,
+   "produced_per_s": 87945,
+   "consumed_per_s": 45564,
+   "lag": 885797,
+   "producing": true
+  },
+  {
+   "t": 30,
+   "produced_per_s": 80422,
+   "consumed_per_s": 49877,
+   "lag": 1040739,
+   "producing": true
+  },
+  {
+   "t": 36,
+   "produced_per_s": 79673,
+   "consumed_per_s": 44071,
+   "lag": 1222103,
+   "producing": true
+  },
+  {
+   "t": 41,
+   "produced_per_s": 80051,
+   "consumed_per_s": 49777,
+   "lag": 1375669,
+   "producing": true
+  },
+  {
+   "t": 46,
+   "produced_per_s": 80404,
+   "consumed_per_s": 50404,
+   "lag": 1527740,
+   "producing": true
+  },
+  {
+   "t": 51,
+   "produced_per_s": 79939,
+   "consumed_per_s": 46014,
+   "lag": 1700261,
+   "producing": true
+  },
+  {
+   "t": 56,
+   "produced_per_s": 79982,
+   "consumed_per_s": 32818,
+   "lag": 1939539,
+   "producing": true
+  },
+  {
+   "t": 61,
+   "produced_per_s": 79843,
+   "consumed_per_s": 84579,
+   "lag": 1915486,
+   "producing": true
+  },
+  {
+   "t": 66,
+   "produced_per_s": 79799,
+   "consumed_per_s": 89153,
+   "lag": 1868167,
+   "producing": true
+  },
+  {
+   "t": 71,
+   "produced_per_s": 80708,
+   "consumed_per_s": 88832,
+   "lag": 1824730,
+   "producing": true
+  },
+  {
+   "t": 76,
+   "produced_per_s": 79622,
+   "consumed_per_s": 96543,
+   "lag": 1738585,
+   "producing": true
+  },
+  {
+   "t": 82,
+   "produced_per_s": 80328,
+   "consumed_per_s": 97600,
+   "lag": 1651249,
+   "producing": true
+  },
+  {
+   "t": 87,
+   "produced_per_s": 79652,
+   "consumed_per_s": 80061,
+   "lag": 1649168,
+   "producing": true
+  },
+  {
+   "t": 92,
+   "produced_per_s": 80197,
+   "consumed_per_s": 98551,
+   "lag": 1556327,
+   "producing": true
+  },
+  {
+   "t": 97,
+   "produced_per_s": 79978,
+   "consumed_per_s": 97185,
+   "lag": 1469037,
+   "producing": true
+  },
+  {
+   "t": 102,
+   "produced_per_s": 81033,
+   "consumed_per_s": 64049,
+   "lag": 1555082,
+   "producing": true
+  },
+  {
+   "t": 107,
+   "produced_per_s": 79672,
+   "consumed_per_s": 94694,
+   "lag": 1478140,
+   "producing": true
+  },
+  {
+   "t": 112,
+   "produced_per_s": 79819,
+   "consumed_per_s": 97836,
+   "lag": 1386614,
+   "producing": true
+  },
+  {
+   "t": 117,
+   "produced_per_s": 79842,
+   "consumed_per_s": 99816,
+   "lag": 1285157,
+   "producing": true
+  },
+  {
+   "t": 122,
+   "produced_per_s": 80073,
+   "consumed_per_s": 82431,
+   "lag": 1273215,
+   "producing": true
+  },
+  {
+   "t": 127,
+   "produced_per_s": 79923,
+   "consumed_per_s": 99045,
+   "lag": 1176202,
+   "producing": true
+  },
+  {
+   "t": 132,
+   "produced_per_s": 82917,
+   "consumed_per_s": 77910,
+   "lag": 1201553,
+   "producing": true
+  },
+  {
+   "t": 138,
+   "produced_per_s": 78551,
+   "consumed_per_s": 77308,
+   "lag": 1208090,
+   "producing": true
+  },
+  {
+   "t": 143,
+   "produced_per_s": 80247,
+   "consumed_per_s": 100228,
+   "lag": 1105027,
+   "producing": true
+  },
+  {
+   "t": 148,
+   "produced_per_s": 78798,
+   "consumed_per_s": 99197,
+   "lag": 999531,
+   "producing": true
+  },
+  {
+   "t": 153,
+   "produced_per_s": 79539,
+   "consumed_per_s": 80221,
+   "lag": 996055,
+   "producing": true
+  },
+  {
+   "t": 158,
+   "produced_per_s": 79966,
+   "consumed_per_s": 95656,
+   "lag": 916506,
+   "producing": true
+  },
+  {
+   "t": 163,
+   "produced_per_s": 72063,
+   "consumed_per_s": 95548,
+   "lag": 797789,
+   "producing": true
+  },
+  {
+   "t": 168,
+   "produced_per_s": 87688,
+   "consumed_per_s": 93966,
+   "lag": 764651,
+   "producing": true
+  },
+  {
+   "t": 173,
+   "produced_per_s": 79903,
+   "consumed_per_s": 107679,
+   "lag": 623681,
+   "producing": true
+  },
+  {
+   "t": 179,
+   "produced_per_s": 80100,
+   "consumed_per_s": 107479,
+   "lag": 485100,
+   "producing": true
+  },
+  {
+   "t": 184,
+   "produced_per_s": 80194,
+   "consumed_per_s": 106507,
+   "lag": 352062,
+   "producing": true
+  },
+  {
+   "t": 189,
+   "produced_per_s": 80110,
+   "consumed_per_s": 104880,
+   "lag": 226651,
+   "producing": true
+  },
+  {
+   "t": 194,
+   "produced_per_s": 80379,
+   "consumed_per_s": 106137,
+   "lag": 95843,
+   "producing": true
+  },
+  {
+   "t": 199,
+   "produced_per_s": 80580,
+   "consumed_per_s": 62086,
+   "lag": 190121,
+   "producing": true
+  },
+  {
+   "t": 204,
+   "produced_per_s": 79607,
+   "consumed_per_s": 107365,
+   "lag": 47924,
+   "producing": true
+  },
+  {
+   "t": 209,
+   "produced_per_s": 79268,
+   "consumed_per_s": 86883,
+   "lag": 9007,
+   "producing": true
+  },
+  {
+   "t": 214,
+   "produced_per_s": 80342,
+   "consumed_per_s": 80634,
+   "lag": 7530,
+   "producing": true
+  },
+  {
+   "t": 219,
+   "produced_per_s": 80034,
+   "consumed_per_s": 79893,
+   "lag": 8245,
+   "producing": true
+  },
+  {
+   "t": 224,
+   "produced_per_s": 79744,
+   "consumed_per_s": 80216,
+   "lag": 5846,
+   "producing": true
+  },
+  {
+   "t": 229,
+   "produced_per_s": 79930,
+   "consumed_per_s": 79921,
+   "lag": 5891,
+   "producing": true
+  },
+  {
+   "t": 234,
+   "produced_per_s": 80046,
+   "consumed_per_s": 75677,
+   "lag": 28061,
+   "producing": true
+  },
+  {
+   "t": 239,
+   "produced_per_s": 80589,
+   "consumed_per_s": 85074,
+   "lag": 5309,
+   "producing": true
+  },
+  {
+   "t": 245,
+   "produced_per_s": 79690,
+   "consumed_per_s": 79582,
+   "lag": 5858,
+   "producing": true
+  },
+  {
+   "t": 250,
+   "produced_per_s": 79895,
+   "consumed_per_s": 79888,
+   "lag": 5897,
+   "producing": true
+  },
+  {
+   "t": 255,
+   "produced_per_s": 80871,
+   "consumed_per_s": 81016,
+   "lag": 5160,
+   "producing": true
+  },
+  {
+   "t": 260,
+   "produced_per_s": 79430,
+   "consumed_per_s": 79231,
+   "lag": 6179,
+   "producing": true
+  },
+  {
+   "t": 265,
+   "produced_per_s": 79268,
+   "consumed_per_s": 70694,
+   "lag": 49719,
+   "producing": true
+  },
+  {
+   "t": 270,
+   "produced_per_s": 80487,
+   "consumed_per_s": 74391,
+   "lag": 81601,
+   "producing": true
+  },
+  {
+   "t": 275,
+   "produced_per_s": 80130,
+   "consumed_per_s": 94899,
+   "lag": 6667,
+   "producing": true
+  },
+  {
+   "t": 280,
+   "produced_per_s": 79702,
+   "consumed_per_s": 79999,
+   "lag": 5159,
+   "producing": true
+  },
+  {
+   "t": 285,
+   "produced_per_s": 80273,
+   "consumed_per_s": 80272,
+   "lag": 5161,
+   "producing": true
+  },
+  {
+   "t": 290,
+   "produced_per_s": 80012,
+   "consumed_per_s": 79810,
+   "lag": 6185,
+   "producing": true
+  },
+  {
+   "t": 295,
+   "produced_per_s": 80197,
+   "consumed_per_s": 80029,
+   "lag": 7035,
+   "producing": true
+  },
+  {
+   "t": 301,
+   "produced_per_s": 79957,
+   "consumed_per_s": 78078,
+   "lag": 16568,
+   "producing": true
+  },
+  {
+   "t": 306,
+   "produced_per_s": 80068,
+   "consumed_per_s": 82318,
+   "lag": 5170,
+   "producing": true
+  },
+  {
+   "t": 311,
+   "produced_per_s": 80005,
+   "consumed_per_s": 73986,
+   "lag": 35682,
+   "producing": true
+  },
+  {
+   "t": 316,
+   "produced_per_s": 79870,
+   "consumed_per_s": 85856,
+   "lag": 5281,
+   "producing": true
+  },
+  {
+   "t": 321,
+   "produced_per_s": 80035,
+   "consumed_per_s": 71246,
+   "lag": 49816,
+   "producing": true
+  },
+  {
+   "t": 326,
+   "produced_per_s": 79932,
+   "consumed_per_s": 88507,
+   "lag": 6311,
+   "producing": true
+  },
+  {
+   "t": 331,
+   "produced_per_s": 65938,
+   "consumed_per_s": 66773,
+   "lag": 2091,
+   "producing": false
+  },
+  {
+   "t": 336,
+   "produced_per_s": 296,
+   "consumed_per_s": 675,
+   "lag": 167,
+   "producing": false
+  }
+ ],
+ "measured_at": "2026-12-02T12:39:04",
+ "_note": "2 Dec 2026, ultimate layout: 3 brokers c4-standard-4 (replication 3, 24 partitions), 1 worker c4-standard-4 always on, 2 autoscaled workers, 2 scorer processes each, producers on one n2-standard-16. One run. Event times are seconds after the load start (+/- a few seconds).",
+ "policy": {
+  "out_lag": 3000,
+  "in_lag": 300,
+  "out_hold_s": 20,
+  "in_hold_s": 240,
+  "cooldown_s": 90
+ },
+ "events": [
+  {
+   "after_s": 37,
+   "action": "scale_out",
+   "vm": "sfumato-scorer-c4-2",
+   "lag": 1064243
+  },
+  {
+   "after_s": 133,
+   "action": "scale_out",
+   "vm": "sfumato-scorer-c4-3",
+   "lag": 1175291
+  },
+  {
+   "after_s": 587,
+   "action": "scale_in",
+   "vm": "sfumato-scorer-c4-3",
+   "lag": 134
+  },
+  {
+   "after_s": 840,
+   "action": "scale_in",
+   "vm": "sfumato-scorer-c4-2",
+   "lag": 266
+  }
+ ]
+}

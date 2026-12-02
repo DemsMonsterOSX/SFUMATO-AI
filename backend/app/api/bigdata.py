@@ -69,6 +69,21 @@ def overview():
     }
 
 
+@router.get("/demo-funnel", summary="Alert funnel of the demo tab: volume-only alerts against the per-source analysis (7 replayed days of the public dataset)")
+def demo_funnel():
+    d = Path(get_settings().repo_dir) / "ml" / "scale"
+    try:
+        a = json.loads((d / "flink_source7_alerts.json").read_text(encoding="utf-8-sig"))
+        run = json.loads((d / "flink_source7_p1.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {"published": False}
+    raw, kept = a["volume_only"], a["concentrated_source"]
+    return {"published": True, "days": 7, "period": "14 to 23 February 2018 (public CSE-CIC-IDS2018 traffic, replayed)",
+            "connections": run["records_read"], "raw_alerts": raw["alert_windows"], "auto_closed": raw["alert_windows"] - kept["alert_windows"],
+            "to_analysts": kept["alert_windows"], "confirmed": kept["attack_windows"], "false_alarms": kept["benign_windows"],
+            "raw_precision": raw["precision"], "precision": kept["precision"], "attacks_missed": a["attack_windows_missed_by_concentrated"]}
+
+
 @router.get("/scalability", summary="Measured scalability: Spark executors, Kafka scorers, API concurrency (ml/scale/*.json)")
 @ttl_cache(30)
 def scalability():
@@ -87,7 +102,7 @@ def scalability():
             if doc:
                 api.setdefault(doc.get("endpoint", f.stem), {})[kind] = doc
     kafka = [x for x in (read(f"kafka_scorers{k}.json") for k in (1, 2, 3)) if x]
-    return {"spark": read("spark_scale.json"), "kafka": kafka, "api": api, "published": bool(kafka or api or read("spark_scale.json"))}
+    return {"hardware": read("hardware_comparison.json"), "spark": read("spark_scale.json"), "kafka": kafka, "api": api, "published": bool(kafka or api or read("spark_scale.json"))}
 
 
 @router.get("/architecture", summary="Live state of the project's virtual machines (Compute API) and the quotas that bound the layout; live=false when it cannot be read")

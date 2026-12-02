@@ -1,0 +1,42 @@
+{
+ "label": "dec_procs2",
+ "steps": [
+  {
+   "label": "dec_procs2",
+   "target": 19200,
+   "producers": 8,
+   "produced_per_s": 19123,
+   "consumed_per_s": 19105,
+   "lag_end": 540,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_procs2",
+   "target": 28000,
+   "producers": 12,
+   "produced_per_s": 27732,
+   "consumed_per_s": 27722,
+   "lag_end": 308,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_procs2",
+   "target": 34000,
+   "producers": 14,
+   "produced_per_s": 33749,
+   "consumed_per_s": 31979,
+   "lag_end": 53206,
+   "errors": 0,
+   "kept_up": false,
+   "producer_limited": false
+  }
+ ],
+ "max_kept_up_per_s": 27722,
+ "ceiling": "scorers fell behind",
+ "step_seconds": 30,
+ "measured_at": "2026-12-02T11:40:30"
+}

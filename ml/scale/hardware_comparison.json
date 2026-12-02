@@ -1,0 +1,117 @@
+{
+ "measured_on": "2026-12-02",
+ "note": "One run per point. 'held' is the highest tested rate without a growing backlog; the steps differ between campaigns. E2 figures are the 25 Nov campaign (3 brokers e2-standard-4/2/2). Costs were not read from Billing.",
+ "streaming": [
+  {
+   "scorer_vms": 1,
+   "e2_held": 9569,
+   "ultimate_held": 46000,
+   "ultimate_saturation": 47065
+  },
+  {
+   "scorer_vms": 2,
+   "e2_held": 18427,
+   "ultimate_held": 70000,
+   "ultimate_saturation": 83443
+  },
+  {
+   "scorer_vms": 3,
+   "e2_held": 28399,
+   "ultimate_held": 100000,
+   "ultimate_saturation": 117008
+  }
+ ],
+ "cpu_model_only": [
+  {
+   "type": "e2-standard-4",
+   "rows_per_s": 75690
+  },
+  {
+   "type": "n1-standard-4",
+   "rows_per_s": 62053
+  },
+  {
+   "type": "c4-standard-8",
+   "rows_per_s": 222843
+  }
+ ],
+ "processes_on_c4_standard_4": [
+  {
+   "processes": 1,
+   "held": 18408,
+   "saturation": 18843
+  },
+  {
+   "processes": 2,
+   "held": 27722,
+   "saturation": 31979
+  },
+  {
+   "processes": 4,
+   "held": 27673,
+   "saturation": 34505
+  },
+  {
+   "processes": 6,
+   "held": 0,
+   "saturation": 20158
+  }
+ ],
+ "gpu": [
+  {
+   "model": "qwen2.5:7b-instruct",
+   "t4_tok_s": 23.3,
+   "l4_tok_s": 53.1,
+   "t4_answer_s": 1.8,
+   "l4_answer_s": 0.8
+  },
+  {
+   "model": "qwen2.5:14b-instruct",
+   "t4_tok_s": 16.6,
+   "l4_tok_s": 27.3,
+   "t4_answer_s": 3.4,
+   "l4_answer_s": 2.0
+  },
+  {
+   "model": "qwen3.8:27b",
+   "t4_tok_s": 2.9,
+   "l4_tok_s": 30.0,
+   "t4_answer_s": 13.2,
+   "l4_answer_s": 1.8
+  }
+ ],
+ "autoscaling": {
+  "rate_target": 80000,
+  "seconds": 330,
+  "errors": 0,
+  "sent": 26315875,
+  "peak_lag": 1939539,
+  "final_lag": 167,
+  "events": [
+   {
+    "after_s": 37,
+    "action": "scale_out",
+    "vm": "sfumato-scorer-c4-2",
+    "lag": 1064243
+   },
+   {
+    "after_s": 133,
+    "action": "scale_out",
+    "vm": "sfumato-scorer-c4-3",
+    "lag": 1175291
+   },
+   {
+    "after_s": 587,
+    "action": "scale_in",
+    "vm": "sfumato-scorer-c4-3",
+    "lag": 134
+   },
+   {
+    "after_s": 840,
+    "action": "scale_in",
+    "vm": "sfumato-scorer-c4-2",
+    "lag": 266
+   }
+  ]
+ }
+}

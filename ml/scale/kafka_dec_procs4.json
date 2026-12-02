@@ -1,0 +1,31 @@
+{
+ "label": "dec_procs4",
+ "steps": [
+  {
+   "label": "dec_procs4",
+   "target": 28000,
+   "producers": 12,
+   "produced_per_s": 27733,
+   "consumed_per_s": 27673,
+   "lag_end": 1808,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_procs4",
+   "target": 40000,
+   "producers": 16,
+   "produced_per_s": 39824,
+   "consumed_per_s": 34505,
+   "lag_end": 160000,
+   "errors": 0,
+   "kept_up": false,
+   "producer_limited": false
+  }
+ ],
+ "max_kept_up_per_s": 27673,
+ "ceiling": "scorers fell behind",
+ "step_seconds": 30,
+ "measured_at": "2026-12-02T11:43:18"
+}

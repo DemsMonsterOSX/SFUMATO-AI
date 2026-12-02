@@ -1,0 +1,64 @@
+{
+ "label": "dec_four",
+ "steps": [
+  {
+   "label": "dec_four",
+   "target": 24000,
+   "producers": 10,
+   "produced_per_s": 23894,
+   "consumed_per_s": 23851,
+   "lag_end": 1300,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_four",
+   "target": 32000,
+   "producers": 13,
+   "produced_per_s": 31827,
+   "consumed_per_s": 31801,
+   "lag_end": 801,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_four",
+   "target": 38000,
+   "producers": 16,
+   "produced_per_s": 37579,
+   "consumed_per_s": 37549,
+   "lag_end": 912,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_four",
+   "target": 44000,
+   "producers": 18,
+   "produced_per_s": 43708,
+   "consumed_per_s": 41684,
+   "lag_end": 60904,
+   "errors": 0,
+   "kept_up": true,
+   "producer_limited": false
+  },
+  {
+   "label": "dec_four",
+   "target": 50000,
+   "producers": 20,
+   "produced_per_s": 49744,
+   "consumed_per_s": 45658,
+   "lag_end": 123000,
+   "errors": 0,
+   "kept_up": false,
+   "producer_limited": false
+  }
+ ],
+ "max_kept_up_per_s": 41684,
+ "ceiling": "scorers fell behind",
+ "step_seconds": 30,
+ "measured_at": "2026-12-02T11:28:30"
+}

@@ -14,7 +14,11 @@ type KafkaStep = { target: number; produced_per_s: number; consumed_per_s: numbe
 type Kafka = { label: string; steps: KafkaStep[]; max_kept_up_per_s: number; ceiling: string; step_seconds: number };
 type Level = { connections: number; rps: number; p50_ms: number | null; p95_ms: number | null; p99_ms?: number | null; errors: number; rate_limited: number };
 type ApiRun = { endpoint: string; levels: Level[]; best_clean_rps: number; measured_at: string };
-type Data = { spark: { runs: SparkRun[]; input_gb: number } | null; kafka: Kafka[]; api: Record<string, { before?: ApiRun; after?: ApiRun; medium?: ApiRun }>; published: boolean };
+type Hardware = { measured_on: string; note: string;
+  streaming: { scorer_vms: number; e2_held: number; ultimate_held: number; ultimate_saturation: number }[];
+  cpu_model_only: { type: string; rows_per_s: number }[]; processes_on_c4_standard_4: { processes: number; held: number; saturation: number }[];
+  gpu: { model: string; t4_tok_s: number; l4_tok_s: number; t4_answer_s: number; l4_answer_s: number }[] };
+type Data = { hardware?: Hardware | null; spark: { runs: SparkRun[]; input_gb: number } | null; kafka: Kafka[]; api: Record<string, { before?: ApiRun; after?: ApiRun; medium?: ApiRun }>; published: boolean };
 
 export default function ScalabilityPage() {
   const { data, error } = useApi<Data>("bigdata/scalability");
@@ -36,6 +40,23 @@ export default function ScalabilityPage() {
       {!data && !error && <Skeleton className="h-40" />}
       <ErrorNote error={error} />
       {data && !data.published && <Empty title="No scalability results published yet" icon={<Gauge className="h-5 w-5" />}>Run the tests (scripts/gcp_spark_scale.ps1, gcp_scale.ps1, api_loadtest.py) and publish ml/scale/*.json.</Empty>}
+
+      {data?.hardware && (
+        <Card className="mb-5">
+          <CardHeader title="Hardware comparison: E2 against the new machines" subtitle={`Measured on ${data.hardware.measured_on}`} right={<Badge color="#34d399">CPU and GPU</Badge>} />
+          <div className="grid gap-4 p-4 md:grid-cols-2">
+            <div><div className="mb-1 text-xs text-slate-400">Kafka scoring: flows per second held, by number of scorer VMs</div>
+              <div className="h-64"><ResponsiveContainer><BarChart data={data.hardware.streaming}><CartesianGrid strokeDasharray="3 3" stroke="rgba(148,178,255,0.1)" /><XAxis dataKey="scorer_vms" tick={{ fill: "#94a3b8", fontSize: 11 }} /><YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} /><Tooltip contentStyle={tooltipStyle} /><Legend /><Bar dataKey="e2_held" name="E2 layout" fill={COLORS[3]} /><Bar dataKey="ultimate_held" name="C4 layout" fill={COLORS[0]} /></BarChart></ResponsiveContainer></div></div>
+            <div><div className="mb-1 text-xs text-slate-400">Local LLM: generated tokens per second</div>
+              <div className="h-64"><ResponsiveContainer><BarChart data={data.hardware.gpu}><CartesianGrid strokeDasharray="3 3" stroke="rgba(148,178,255,0.1)" /><XAxis dataKey="model" tick={{ fill: "#94a3b8", fontSize: 11 }} /><YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} /><Tooltip contentStyle={tooltipStyle} /><Legend /><Bar dataKey="t4_tok_s" name="NVIDIA T4" fill={COLORS[3]} /><Bar dataKey="l4_tok_s" name="NVIDIA L4" fill={COLORS[2]} /></BarChart></ResponsiveContainer></div></div>
+            <div><div className="mb-1 text-xs text-slate-400">Scoring model alone, 1 thread: rows per second by CPU family</div>
+              <div className="h-64"><ResponsiveContainer><BarChart data={data.hardware.cpu_model_only}><CartesianGrid strokeDasharray="3 3" stroke="rgba(148,178,255,0.1)" /><XAxis dataKey="type" tick={{ fill: "#94a3b8", fontSize: 11 }} /><YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} /><Tooltip contentStyle={tooltipStyle} /><Legend /><Bar dataKey="rows_per_s" name="rows per second" fill={COLORS[1]} /></BarChart></ResponsiveContainer></div></div>
+            <div><div className="mb-1 text-xs text-slate-400">Scorer processes on one c4-standard-4</div>
+              <div className="h-64"><ResponsiveContainer><BarChart data={data.hardware.processes_on_c4_standard_4}><CartesianGrid strokeDasharray="3 3" stroke="rgba(148,178,255,0.1)" /><XAxis dataKey="processes" tick={{ fill: "#94a3b8", fontSize: 11 }} /><YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} /><Tooltip contentStyle={tooltipStyle} /><Legend /><Bar dataKey="held" name="held" fill={COLORS[0]} /><Bar dataKey="saturation" name="consumed at saturation" fill={COLORS[1]} /></BarChart></ResponsiveContainer></div></div>
+          </div>
+          <p className="px-4 pb-4 text-xs text-amber-200/80">{data.hardware.note}</p>
+        </Card>
+      )}
 
       {spark.length > 0 && (
         <Card className="mb-5">

@@ -16,27 +16,29 @@ type Service = { key: string; name: string; layer: string; role: string; contain
 const COLORS: Record<string, string> = { Application: "#22d3ee", Streaming: "#a78bfa", "Big Data": "#34d399", Support: "#fbbf24" };
 
 const ROLES: Role[] = [
-  { key: "dash", name: "sfumato", target: "e2-standard-4", layer: "Application", role: "The dashboard you are on", script: "scripts/gcp_vm.ps1",
-    contains: ["Caddy: HTTPS (certificate for the sslip.io name) and the team login", "Next.js front end (this site), served on the internal network", "FastAPI back end + SOAR worker (uvicorn, 127.0.0.1:8000)", "SQLite database of the application (incidents, audit)", "Machine learning artifacts and the Big Data result files", "Reads the Compute API (read-only) for this page"] },
-  { key: "k1", name: "sfumato-kafka-1", target: "e2-standard-4", layer: "Streaming", role: "Kafka broker 1 and the stress-test host", script: "scripts/gcp_stream.ps1",
-    contains: ["Kafka 4.1.2 in KRaft mode: broker and controller", "Topics (replication 3): network-flows, conn-events, source-alerts, naive-alerts, flow-aggregates, rule-alerts, cve-events", "Flow producer and scorer (model-based)", "CVE bridge", "Stress-test controller used by the Live Stream page"] },
-  { key: "k2", name: "sfumato-kafka-2", target: "e2-standard-2", layer: "Streaming", role: "Kafka broker 2 and a scorer", script: "scripts/gcp_stream.ps1",
-    contains: ["Kafka 4.1.2 broker and KRaft voter", "Scorer in the shared consumer group", "CVE consumer"] },
-  { key: "k3", name: "sfumato-kafka-3", target: "e2-standard-2", layer: "Streaming", role: "Kafka broker 3 and a scorer", script: "scripts/gcp_stream.ps1",
-    contains: ["Kafka 4.1.2 broker and KRaft voter", "Scorer in the shared consumer group"] },
+  { key: "dash", name: "sfumato", target: "e2-standard-4", layer: "Application", role: "The dashboard you are on", script: "scripts/gcp_vm.ps1, scripts/gcp_mqtt.ps1",
+    contains: ["Mosquitto MQTT broker (TLS) receiving the Meraki camera data for the Physical Intrusion tab", "Caddy: HTTPS (certificate for the sslip.io name) and the team login", "Next.js front end (this site), served on the internal network", "FastAPI back end + SOAR worker (uvicorn, 127.0.0.1:8000)", "SQLite database of the application (incidents, audit)", "Machine learning artifacts and the Big Data result files", "Reads the Compute API (read-only) for this page"] },
+  { key: "k1", name: "sfumato-kafka-1", target: "c4-standard-4", layer: "Streaming", role: "Kafka broker and controller", script: "scripts/gcp_ultimate.ps1",
+    contains: ["Kafka 4.1.2 in KRaft mode: broker and one of the 3 controllers", "Replication 3, min in-sync replicas 2; network-flows has 24 partitions", "Flow producer, CVE bridge, stress-test controller and the autoscaler of the scorer workers", "No scorer on the brokers"] },
+  { key: "k3", name: "sfumato-kafka-3", target: "c4-standard-4", layer: "Streaming", role: "Kafka broker and controller", script: "scripts/gcp_ultimate.ps1",
+    contains: ["Kafka 4.1.2 in KRaft mode: broker and one of the 3 controllers", "Replication 3, min in-sync replicas 2; network-flows has 24 partitions", "CVE consumer", "No scorer on the brokers"] },
+  { key: "k4", name: "sfumato-kafka-4", target: "c4-standard-4", layer: "Streaming", role: "Kafka broker and controller", script: "scripts/gcp_ultimate.ps1",
+    contains: ["Kafka 4.1.2 in KRaft mode: broker and one of the 3 controllers", "Replication 3, min in-sync replicas 2; network-flows has 24 partitions", "No scorer on the brokers"] },
   { key: "flink", name: "sfumato-flink", target: "e2-standard-4", layer: "Streaming", role: "Flink: both jobs on one cluster", script: "scripts/gcp_flink.ps1 -SqlFile2",
     contains: ["Apache Flink 1.20.5, standalone: one JobManager, one TaskManager with 4 slots", "sfumato-flow-analytics: 10-second windows over network-flows, rate rules", "sfumato-source-rules: 60-second windows per source address over conn-events, rule 'concentrated source'", "Results reader that publishes to the bucket for the Live Stream page"] },
   { key: "qwen", name: "sfumato-qwen-clone", target: "g2-standard-4 + NVIDIA L4 (Spot)", layer: "Support", role: "Da Vinci's local model, on GPU", script: "scripts/gcp_qwen.ps1 -Gpu (created from a disk snapshot of the former T4 VM)",
-    contains: ["Ollama 0.40.16 serving the models on the L4 (24 GB). Spot: Google can reclaim it", "qwen2.5:14b-instruct (default), qwen2.5:7b-instruct, qwen3.8:27b (17 GB, not benchmarked on the L4)", "NVIDIA driver from the Deep Learning VM image", "No service account: no access to the project's data"] },
+    contains: ["Ollama 0.40.16 serving the models on the L4 (24 GB). Spot: Google can reclaim it", "qwen2.5:14b-instruct (default), qwen2.5:7b-instruct, qwen3.8:27b (17 GB, fits entirely in the L4 memory)", "NVIDIA driver from the Deep Learning VM image", "No service account: no access to the project's data"] },
   { key: "elk", name: "sfumato-elk", target: "e2-standard-2", layer: "Support", role: "Logs", script: "scripts/gcp_elk.ps1",
     contains: ["Elasticsearch (2 GB heap): indexes the application and audit logs", "Logstash: receives the logs of the API and the streaming applications", "No Kibana: the Logs tab of this site replaces it"] },
-  { key: "sc1", name: "sfumato-scorer-1", target: "e2-standard-4 (Spot, autoscaled)", layer: "Streaming", role: "Autoscaled scorer worker", script: "scripts/gcp_autoscale.ps1, streaming/autoscaler.py",
-    contains: ["Only the scorer: no Kafka broker. Member of the consumer group that shares the 6 partitions of network-flows", "Normally stopped. The controller on kafka-1 starts it when the backlog stays above the threshold and stops it when the backlog stays low", "The service account may start and stop sfumato-scorer-* only (IAM condition on the instance name)"] },
-  { key: "sc2", name: "sfumato-scorer-2", target: "e2-standard-4 (Spot, autoscaled)", layer: "Streaming", role: "Second autoscaled scorer worker", script: "scripts/gcp_autoscale.ps1, streaming/autoscaler.py",
-    contains: ["Same as sfumato-scorer-1: with the 3 scorers of the Kafka VMs the group reaches 5 members (6 partitions, so a sixth would stay idle)", "Started second, stopped first"] },
+  { key: "sc1", name: "sfumato-scorer-c4-1", target: "c4-standard-4 (Spot)", layer: "Streaming", role: "Scorer worker, always on", script: "scripts/gcp_ultimate.ps1, streaming/autoscaler.py",
+    contains: ["Two scorer processes (measured as the best number on 4 vCPU)", "Consumer group sharing the 24 partitions of network-flows", "Stays on while the platform runs"] },
+  { key: "sc2", name: "sfumato-scorer-c4-2", target: "c4-standard-4 (Spot)", layer: "Streaming", role: "Scorer worker, started by the autoscaler", script: "scripts/gcp_ultimate.ps1, streaming/autoscaler.py",
+    contains: ["Two scorer processes (measured as the best number on 4 vCPU)", "Consumer group sharing the 24 partitions of network-flows", "Started when the backlog stays high, stopped when it stays low"] },
+  { key: "sc3", name: "sfumato-scorer-c4-3", target: "c4-standard-4 (Spot)", layer: "Streaming", role: "Scorer worker, started by the autoscaler", script: "scripts/gcp_ultimate.ps1, streaming/autoscaler.py",
+    contains: ["Two scorer processes (measured as the best number on 4 vCPU)", "Consumer group sharing the 24 partitions of network-flows", "Started when the backlog stays high, stopped when it stays low"] },
   { key: "soar", name: "sfumato-soar", target: "e2-standard-4", layer: "Support", role: "External open-source SOAR (Shuffle)", script: "scripts/gcp_soar.ps1, scripts/shuffle_setup.py",
     contains: ["Shuffle v2.3.0 in Docker Compose: frontend, backend, OpenSearch, Orborus and the app workers", "Workflow \"SFUMATO incident notification\": webhook trigger, then Shuffle Tools", "Receives a summary (verdict, score, human review) from the SFUMATO back end at the end of each investigation", "UI on HTTPS 3443 open only to one administrator address; the webhook is reached through the internal network", "Complements the built-in playbook engine; it does not replace it"] },
-  { key: "lg", name: "sfumato-lg", target: "e2-standard-8", layer: "Big Data", role: "Worker: load generator and raw traffic", script: "streaming/conn_replay.py, scripts/gcp_pcap.ps1",
+  { key: "lg", name: "sfumato-lg", target: "n2-standard-16", layer: "Big Data", role: "Worker: load generator and raw traffic", script: "streaming/conn_replay.py, scripts/gcp_pcap.ps1",
     contains: ["Python environment (confluent-kafka, pandas, pyarrow) for the load tests", "conn_replay.py: replays the Zeek connection records into Kafka", "scale_test.py: ramps the flow rate against the scorers", "Raw PCAP to Zeek to Parquet steps, on demand"] },
 ];
 
@@ -55,13 +57,15 @@ const FLOW = [
   ["1", "Acquire", "Public CIC bucket (CSV + raw PCAP) → project bucket"],
   ["2", "Prepare", "Spark on Dataproc (CSV) and Zeek on the worker (raw traffic) → Parquet"],
   ["3", "Analyse", "BigQuery SQL, per-source 60 s windows, open-set detector with abstention"],
-  ["4", "Stream", "Load generator or producer → Kafka (3 brokers) → scorers and Flink jobs → alert topics"],
+  ["4", "Stream", "Load generator or producer → Kafka (3 brokers, replication 3) → scorer workers (autoscaled) and Flink jobs → alert topics"],
   ["5", "Respond", "Triage routes a window (attack, rule-confirmed, human queue) → incident → suggested procedure"],
 ];
 
 const ramGb = (t: string): number | null => {
   if (t === "e2-medium") return 4; if (t === "e2-small") return 2; if (t === "e2-micro") return 1;
   let m = /^e2-standard-(\d+)$/.exec(t); if (m) return 4 * +m[1];
+  m = /^(?:c4|n2)-standard-(\d+)$/.exec(t); if (m) return t.startsWith("c4") ? +(3.75 * +m[1]).toFixed(0) : 4 * +m[1];
+  if (t === "g2-standard-4") return 16;
   m = /^n1-standard-(\d+)$/.exec(t); if (m) return +(3.75 * +m[1]).toFixed(1);
   return null;
 };

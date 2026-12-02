@@ -21,17 +21,18 @@ TOPIC_WORDS: dict[str, tuple[str, ...]] = {
 }
 
 ARCHITECTURE = [
-    {"name": "sfumato", "target": "e2-standard-4", "role": "dashboard: Next.js front end, FastAPI back end, Caddy HTTPS with a team login; reads the Compute API for the Architecture page"},
-    {"name": "sfumato-kafka-1", "target": "e2-standard-4", "role": "Kafka broker 1 and stress-test host: flow producer, scorer, CVE bridge, stress-test controller"},
-    {"name": "sfumato-kafka-2", "target": "e2-standard-2", "role": "Kafka broker 2: scorer and CVE consumer"},
-    {"name": "sfumato-kafka-3", "target": "e2-standard-2", "role": "Kafka broker 3: scorer"},
-    {"name": "sfumato-scorer-1", "target": "e2-standard-4 (Spot, autoscaled)", "role": "autoscaled scorer worker: started by the controller when the Kafka backlog stays high, stopped when it stays low"},
-    {"name": "sfumato-scorer-2", "target": "e2-standard-4 (Spot, autoscaled)", "role": "second autoscaled scorer worker (3 to 5 scorers in the consumer group)"},
+    {"name": "sfumato", "target": "e2-standard-4", "role": "dashboard: Next.js front end, FastAPI back end, Caddy HTTPS with a team login; Mosquitto MQTT broker for the Meraki cameras; reads the Compute API for the Architecture page"},
+    {"name": "sfumato-kafka-1", "target": "c4-standard-4", "role": "Kafka broker and controller (replication 3): flow producer, CVE bridge, stress-test controller and autoscaler"},
+    {"name": "sfumato-kafka-3", "target": "c4-standard-4", "role": "Kafka broker and controller: CVE consumer"},
+    {"name": "sfumato-kafka-4", "target": "c4-standard-4", "role": "Kafka broker and controller"},
+    {"name": "sfumato-scorer-c4-1", "target": "c4-standard-4 (Spot)", "role": "scorer worker always on, 2 scorer processes"},
+    {"name": "sfumato-scorer-c4-2", "target": "c4-standard-4 (Spot, autoscaled)", "role": "autoscaled scorer worker, 2 processes"},
+    {"name": "sfumato-scorer-c4-3", "target": "c4-standard-4 (Spot, autoscaled)", "role": "second autoscaled scorer worker, 2 processes (C4 quota: 24 vCPU per region)"},
     {"name": "sfumato-flink", "target": "e2-standard-4", "role": "Flink with both jobs: flow analytics over network-flows and the per-source rule over conn-events"},
     {"name": "sfumato-qwen-clone", "target": "g2-standard-4 + NVIDIA L4 (Spot)", "role": "Ollama with Qwen on the L4 GPU (24 GB), used by Da Vinci; replaced the T4 VM when no T4 was available"},
     {"name": "sfumato-elk", "target": "e2-standard-2", "role": "Elasticsearch and Logstash for the logs (no Kibana)"},
     {"name": "sfumato-soar", "target": "e2-standard-4", "role": "external open-source SOAR (Shuffle): receives the investigation summary by webhook from the back end"},
-    {"name": "sfumato-lg", "target": "e2-standard-8", "role": "worker: load generator for the stress tests and raw PCAP processing on demand"},
+    {"name": "sfumato-lg", "target": "n2-standard-16", "role": "worker: load generator for the stress tests and raw PCAP processing on demand"},
     {"name": "managed services", "target": "Cloud Storage, Dataproc Serverless (Spark), BigQuery, Cloud Run job + Scheduler", "role": "dataset and Parquet, batch jobs, SQL analytics, CVE feed every 12 hours"},
 ]
 
@@ -67,12 +68,15 @@ def _root() -> Path:
 def scalability() -> dict | None:
     d = _root() / "scale"
     spark = _read(d / "spark_scale.json")
+    hardware = _read(d / "hardware_comparison.json")
     kafka = [x for x in (_read(d / f"kafka_scorers{k}.json") for k in (1, 2, 3)) if x]
     flink = [x for x in (_read(d / f"flink_source_p{p}.json") for p in (1, 2, 4)) if x]
     alerts = _read(d / "flink_source_alerts.json")
     if not (spark or kafka or flink):
         return None
     out: dict[str, Any] = {}
+    if hardware:
+        out["hardware_comparison_dec"] = hardware
     if spark:
         out["spark_prep_seconds_by_executors"] = {str(r["executors"]): r.get("prep_seconds") for r in spark.get("runs", []) if r.get("prep_seconds")}
         out["spark_input_gb"] = spark.get("input_gb")

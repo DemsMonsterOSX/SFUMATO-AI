@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Camera, Activity, BookOpen, Gauge, Network, Brain, Bug, Database, FlaskConical, GitBranch, LayoutDashboard, Radar, Radio, Settings, TerminalSquare, ScrollText, ShieldHalf } from "lucide-react";
+import { Sparkles, Camera, Activity, BookOpen, Gauge, Network, Brain, Bug, Database, FlaskConical, GitBranch, LayoutDashboard, Radar, Radio, Settings, TerminalSquare, ScrollText, ShieldHalf } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
@@ -13,6 +13,7 @@ import { Dot } from "./ui";
 
 const NAV = [
   { href: "/", label: "Command Center", icon: LayoutDashboard },
+  { href: "/demo", label: "Demo", icon: Sparkles },
   { href: "/incidents", label: "Investigations", icon: Activity },
   { href: "/intel", label: "Threat Intelligence", icon: Radar },
   { href: "/playbooks", label: "SOAR Playbooks", icon: GitBranch },

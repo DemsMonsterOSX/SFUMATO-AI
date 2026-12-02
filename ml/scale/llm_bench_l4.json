@@ -1,0 +1,185 @@
+[
+ {
+  "model": "qwen2.5:7b-instruct",
+  "pull_s": 0.4,
+  "pull_ok": true,
+  "runs": [
+   {
+    "gen_tok_s": 52.8,
+    "prompt_tok_s": 3139.0,
+    "total_s": 0.9,
+    "tokens": 44,
+    "correct": true,
+    "answer": "Le d\u00e9bit moyen de Flink est le plus \u00e9lev\u00e9 avec un parall\u00e9lisme de 2, avec une valeur moyenne de 590 257 enregistrements par seconde."
+   },
+   {
+    "gen_tok_s": 53.3,
+    "prompt_tok_s": 3411.2,
+    "total_s": 0.7,
+    "tokens": 34,
+    "correct": true,
+    "answer": "La pr\u00e9paration Spark prend 738 secondes avec 2 ex\u00e9cuteurs et 416 secondes avec 4 ex\u00e9cuteurs."
+   },
+   {
+    "gen_tok_s": 53.0,
+    "prompt_tok_s": 3281.9,
+    "total_s": 0.8,
+    "tokens": 35,
+    "correct": true,
+    "answer": "Avec 3 scorers, le d\u00e9bit maximal est de 23 834 enregistrements par seconde, selon les donn\u00e9es fournies."
+   },
+   {
+    "gen_tok_s": 53.0,
+    "prompt_tok_s": 16023.3,
+    "total_s": 0.9,
+    "tokens": 44,
+    "correct": true,
+    "answer": "Le d\u00e9bit moyen de Flink est le plus \u00e9lev\u00e9 avec un parall\u00e9lisme de 2, avec une valeur moyenne de 590 257 enregistrements par seconde."
+   },
+   {
+    "gen_tok_s": 53.4,
+    "prompt_tok_s": 16028.3,
+    "total_s": 0.7,
+    "tokens": 34,
+    "correct": true,
+    "answer": "La pr\u00e9paration Spark prend 738 secondes avec 2 ex\u00e9cuteurs et 416 secondes avec 4 ex\u00e9cuteurs."
+   },
+   {
+    "gen_tok_s": 53.2,
+    "prompt_tok_s": 15416.9,
+    "total_s": 0.7,
+    "tokens": 35,
+    "correct": true,
+    "answer": "Avec 3 scorers, le d\u00e9bit maximal est de 23 834 enregistrements par seconde, selon les donn\u00e9es fournies."
+   }
+  ],
+  "ollama_ps": "qwen2.5:7b-instruct     845dbda0ea48    4.8 GB    100% GPU     4096       llamacpp    9 minutes from now",
+  "gpu_mem": "14046 MiB, 23034 MiB",
+  "avg_gen_tok_s": 53.1,
+  "avg_total_s": 0.8,
+  "correct": 6,
+  "n": 6
+ },
+ {
+  "model": "qwen2.5:14b-instruct",
+  "pull_s": 0.4,
+  "pull_ok": true,
+  "runs": [
+   {
+    "gen_tok_s": 27.4,
+    "prompt_tok_s": 1461.0,
+    "total_s": 1.7,
+    "tokens": 41,
+    "correct": true,
+    "answer": "Le d\u00e9bit moyen de Flink est le plus \u00e9lev\u00e9 \u00e0 un parall\u00e9lisme de 2, avec une valeur de 590257 enregistrements par seconde."
+   },
+   {
+    "gen_tok_s": 27.4,
+    "prompt_tok_s": 1655.4,
+    "total_s": 1.7,
+    "tokens": 40,
+    "correct": true,
+    "answer": "La pr\u00e9paration Spark prend 738 secondes avec 2 ex\u00e9cuteurs et 416 secondes avec 4 ex\u00e9cuteurs, selon les donn\u00e9es fournies."
+   },
+   {
+    "gen_tok_s": 27.1,
+    "prompt_tok_s": 1610.4,
+    "total_s": 3.0,
+    "tokens": 75,
+    "correct": true,
+    "answer": "Le d\u00e9bit maximal de Kafka avec 3 scorers est de 23834 enregistrements par seconde. Avec un seul scorateur, le d\u00e9bit est de 9546 enregistrements par seconde, et avec deux scorateurs, il est de 17865 enregistrements par seconde."
+   },
+   {
+    "gen_tok_s": 27.4,
+    "prompt_tok_s": 8477.6,
+    "total_s": 1.6,
+    "tokens": 41,
+    "correct": true,
+    "answer": "Le d\u00e9bit moyen de Flink est le plus \u00e9lev\u00e9 \u00e0 un parall\u00e9lisme de 2, avec une valeur de 590257 enregistrements par seconde."
+   },
+   {
+    "gen_tok_s": 27.6,
+    "prompt_tok_s": 8487.0,
+    "total_s": 1.3,
+    "tokens": 34,
+    "correct": true,
+    "answer": "La pr\u00e9paration Spark prend 416 secondes avec 4 ex\u00e9cuteurs et 738 secondes avec 2 ex\u00e9cuteurs."
+   },
+   {
+    "gen_tok_s": 27.1,
+    "prompt_tok_s": 8131.8,
+    "total_s": 2.9,
+    "tokens": 75,
+    "correct": true,
+    "answer": "Le d\u00e9bit maximal de Kafka avec 3 scorers est de 23834 enregistrements par seconde. Avec un seul scorateur, le d\u00e9bit est de 9546 enregistrements par seconde, et avec deux scorateurs, il est de 17865 enregistrements par seconde."
+   }
+  ],
+  "ollama_ps": "qwen2.5:14b-instruct    7cdf5a0187d5    9.5 GB    100% GPU     4096       llamacpp    9 minutes from now",
+  "gpu_mem": "9280 MiB, 23034 MiB",
+  "avg_gen_tok_s": 27.3,
+  "avg_total_s": 2.0,
+  "correct": 6,
+  "n": 6
+ },
+ {
+  "model": "qwen3.8:27b",
+  "pull_s": 0.4,
+  "pull_ok": true,
+  "runs": [
+   {
+    "gen_tok_s": 29.0,
+    "prompt_tok_s": 188.8,
+    "total_s": 2.9,
+    "tokens": 32,
+    "correct": true,
+    "answer": "Le d\u00e9bit moyen de Flink est le plus \u00e9lev\u00e9 pour un parallelisme de 2.\nSa valeur est de 590257."
+   },
+   {
+    "gen_tok_s": 35.5,
+    "prompt_tok_s": 543.4,
+    "total_s": 1.8,
+    "tokens": 39,
+    "correct": true,
+    "answer": "Selon les donn\u00e9es fournies, la pr\u00e9paration Spark prend 416 secondes avec 4 ex\u00e9cuteurs. Avec 2 ex\u00e9cuteurs, la dur\u00e9e est de 738 secondes."
+   },
+   {
+    "gen_tok_s": 25.8,
+    "prompt_tok_s": 519.9,
+    "total_s": 1.7,
+    "tokens": 25,
+    "correct": true,
+    "answer": "Selon les donn\u00e9es fournies, le d\u00e9bit Kafka avec 3 scorers est de 23834."
+   },
+   {
+    "gen_tok_s": 29.3,
+    "prompt_tok_s": 1566.6,
+    "total_s": 1.4,
+    "tokens": 32,
+    "correct": true,
+    "answer": "Le d\u00e9bit moyen de Flink est le plus \u00e9lev\u00e9 pour un parallelisme de 2.\nSa valeur est de 590257."
+   },
+   {
+    "gen_tok_s": 35.2,
+    "prompt_tok_s": 1566.6,
+    "total_s": 1.5,
+    "tokens": 39,
+    "correct": true,
+    "answer": "Selon les donn\u00e9es fournies, la pr\u00e9paration Spark prend 416 secondes avec 4 ex\u00e9cuteurs. Avec 2 ex\u00e9cuteurs, la dur\u00e9e est de 738 secondes."
+   },
+   {
+    "gen_tok_s": 25.3,
+    "prompt_tok_s": 1487.6,
+    "total_s": 1.3,
+    "tokens": 25,
+    "correct": true,
+    "answer": "Selon les donn\u00e9es fournies, le d\u00e9bit Kafka avec 3 scorers est de 23834."
+   }
+  ],
+  "ollama_ps": "qwen3.8:27b    aaee06c39dcf    17 GB    100% GPU     4096       llamacpp    9 minutes from now",
+  "gpu_mem": "18032 MiB, 23034 MiB",
+  "avg_gen_tok_s": 30.0,
+  "avg_total_s": 1.8,
+  "correct": 6,
+  "n": 6
+ }
+]

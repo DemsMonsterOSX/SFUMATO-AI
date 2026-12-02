@@ -75,6 +75,36 @@ UNIT
     systemctl is-enabled --quiet $unit 2>/dev/null && systemctl disable --now $unit >/dev/null 2>&1
   fi
 done
+# several scorer processes on one VM (metadata scorer-procs): instance 1 is sfumato-scorer, the others sfumato-scorer@2..N
+PROCS=$(attr scorer-procs); PROCS=${PROCS:-1}
+echo ",$ROLES," | grep -q ",scorer," || PROCS=1
+if [ ! -f /etc/systemd/system/sfumato-scorer@.service ]; then
+  cat > /etc/systemd/system/sfumato-scorer@.service <<UNIT
+[Unit]
+Description=Sfumato streaming: extra scorer %i
+After=network-online.target
+[Service]
+User=sfstream
+EnvironmentFile=/etc/sfumato-stream.env
+Environment=SCORER_INSTANCE=%i
+WorkingDirectory=$APP/app
+ExecStart=$APP/venv/bin/python -u $APP/app/scorer.py
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target
+UNIT
+  systemctl daemon-reload
+fi
+for i in 2 3 4 5 6 7 8; do
+  unit=sfumato-scorer@$i.service
+  if [ "$i" -le "$PROCS" ] && [ -x $APP/venv/bin/python ]; then
+    systemctl is-active --quiet $unit || { systemctl enable --now $unit >/dev/null 2>&1; continue; }
+    [ "$CHANGED" = 1 ] && systemctl restart $unit
+  else
+    systemctl is-enabled --quiet $unit 2>/dev/null && systemctl disable --now $unit >/dev/null 2>&1
+  fi
+done
 exit 0
 EOS
 chmod +x /usr/local/bin/sfumato-stream-sync.sh
