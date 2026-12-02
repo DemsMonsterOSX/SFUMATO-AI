@@ -1,0 +1,10 @@
+{
+  "site": "LAB-NAME",
+  "address": "optional",
+  "dashboard_org_id": "YOUR_MERAKI_ORG_ID",
+  "uplink": "MX appliance, PoE port -> PoE switch",
+  "switch": {"serial": "XXXX-XXXX-XXXX", "role": "PoE switch behind the appliance"},
+  "cameras": [
+    {"serial": "XXXX-XXXX-XXXX", "mac": "00:00:00:00:00:00", "model": "MV22", "name": "LAB-Camera-01", "zone": "to be assigned"}
+  ]
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Activity, BookOpen, Gauge, Network, Brain, Bug, Database, FlaskConical, GitBranch, LayoutDashboard, Radar, Radio, Settings, TerminalSquare, ScrollText, ShieldHalf } from "lucide-react";
+import { Camera, Activity, BookOpen, Gauge, Network, Brain, Bug, Database, FlaskConical, GitBranch, LayoutDashboard, Radar, Radio, Settings, TerminalSquare, ScrollText, ShieldHalf } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
@@ -21,6 +21,7 @@ const NAV = [
   { href: "/procedures", label: "Procedures", icon: BookOpen },
   { href: "/cves", label: "CVE Feed", icon: Bug },
   { href: "/stream", label: "Live Stream", icon: Radio },
+  { href: "/physical", label: "Physical Intrusion", icon: Camera },
   { href: "/scalability", label: "Scalability", icon: Gauge },
   { href: "/architecture", label: "Architecture", icon: Network },
   { href: "/api-console", label: "API Console", icon: TerminalSquare },

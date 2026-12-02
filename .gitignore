@@ -20,3 +20,6 @@ bigdata/_out/
 bigdata/report/
 streaming/model/*.joblib
 streaming/model/*.parquet
+
+# real camera registry (serials, MACs, org id): local only, copy cameras.example.json
+ml/physical/cameras.json

@@ -16,7 +16,7 @@ from sqlalchemy import func, select
 import time
 
 from app.core import apimetrics, logship
-from app.api import bigdata, cves, datasets, incidents, intel, logs, metrics, procedures, stream, system
+from app.api import bigdata, cves, datasets, incidents, intel, logs, metrics, physical, procedures, stream, system
 from app.core.config import get_settings
 from app.core.logging import setup_logging
 from app.core.security import RequestGuardMiddleware
@@ -27,7 +27,7 @@ from app.ml.guide_inference import guide_service
 from app.ml.inference import model_service
 from app.models import Incident
 from app.schemas.incident import IncidentIn
-from app.services import ingestion
+from app.services import ingestion, mqtt_feed
 from app.workers.worker import Worker
 
 log = logging.getLogger("sfumato")
@@ -60,6 +60,7 @@ async def lifespan(app: FastAPI):
     await asyncio.to_thread(init_database)
     await asyncio.to_thread(model_service.load)
     guide_service.start_background_sync()  # reference model from the bucket, without blocking start-up
+    mqtt_feed.start()  # Meraki camera messages from the local MQTT broker (only if configured)
     knowledge_base.start_background_sync()  # downloads/loads the RAG knowledge base without blocking start-up
     worker_task = None
     if settings.embedded_worker:
@@ -127,6 +128,7 @@ def create_app() -> FastAPI:
     app.include_router(procedures.router)
     app.include_router(cves.router)
     app.include_router(stream.router)
+    app.include_router(physical.router)
     app.include_router(datasets.router)
     app.include_router(metrics.router)
     app.include_router(logs.router)
