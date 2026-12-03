@@ -1,8 +1,9 @@
 "use client";
 
-import { Maximize2, RotateCcw, X } from "lucide-react";
+import { Maximize2, Rocket, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PowerTest } from "@/components/power-test";
 import { Empty, ErrorNote, Skeleton } from "@/components/ui";
 import { useApi } from "@/hooks/useApi";
 
@@ -203,6 +204,7 @@ export default function CommandCenterDemo() {
         </div>
         <div className="flex items-center gap-2 text-xs">
           <span className="rounded-full border border-slate-600/60 px-3 py-1.5 text-slate-300">{d?.published ? `${d.days} days replayed` : "…"}</span>
+          <button onClick={() => document.getElementById("power")?.scrollIntoView({ behavior: "smooth" })} className="flex items-center gap-1.5 rounded-full bg-teal-300 px-3 py-1.5 font-semibold text-slate-950 hover:bg-teal-200"><Rocket className="h-3.5 w-3.5" />Power test</button>
           <button onClick={() => setRun((r) => r + 1)} className="flex items-center gap-1.5 rounded-full border border-slate-600/60 px-3 py-1.5 text-slate-200 hover:border-teal-300/70"><RotateCcw className="h-3.5 w-3.5" />Replay</button>
           <button onClick={() => (document.fullscreenElement ? document.exitFullscreen() : box.current?.requestFullscreen())} className="flex items-center gap-1.5 rounded-full border border-slate-600/60 px-3 py-1.5 text-slate-200 hover:border-teal-300/70"><Maximize2 className="h-3.5 w-3.5" />Full screen</button>
         </div>
@@ -227,6 +229,8 @@ export default function CommandCenterDemo() {
           </div>
         </>
       )}
+
+      <PowerTest />
 
       <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-xl font-light text-slate-50">Plugs into your stack</h2>

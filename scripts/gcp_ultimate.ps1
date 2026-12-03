@@ -22,6 +22,7 @@ param(
   [int]$Partitions = 24,
   [int]$Procs = 2,
   [int]$Rate = 300,
+  [switch]$AllWorkers,   # run: start the 3 workers and leave them on (autoscaler off); run again without it to restore autoscaling
   [switch]$Yes
 )
 $ErrorActionPreference = "Continue"
@@ -49,7 +50,10 @@ function Serial($vm) { return (G compute instances get-serial-port-output $vm "-
 function Stream-Env($control) {
   $tok = (Get-Content (Join-Path $root "secrets\stream-control-token.txt") -Raw).Trim()
   $lines = @("SCENARIO=known", "RATE=$Rate", "THRESHOLD=0.5")
-  if ($control) { $lines += @("CONTROL_TOKEN=$tok", "AUTOSCALE=1", "AUTOSCALE_BASE=1", ("AUTOSCALE_WORKERS=" + (($workers | Select-Object -Skip 1) -join ","))) }
+  if ($control) {
+    $lines += "CONTROL_TOKEN=$tok"
+    if (-not $AllWorkers) { $lines += @("AUTOSCALE=1", "AUTOSCALE_BASE=1", ("AUTOSCALE_WORKERS=" + (($workers | Select-Object -Skip 1) -join ","))) }
+  }
   return $lines -join "`n"
 }
 
@@ -107,6 +111,9 @@ switch ($Action) {
     foreach ($n in $workers) {
       $m = Meta $n @{ "stream-roles" = $(if ($on) { "scorer" } else { "" }); "stream-env" = (Stream-Env $false) } $null
       Write-Host (G compute instances add-metadata $n "--zone=$Zone" "--project=$Project" "--metadata-from-file=$m")
+    }
+    if ($on -and $AllWorkers) {
+      foreach ($n in $workers) { Write-Host (G compute instances start $n "--zone=$Zone" "--project=$Project"); if ($script:rc -ne 0) { Write-Host "$n did not start (Spot capacity?)" -ForegroundColor Red } }
     }
   }
   "status" { Write-Host (G compute instances list "--project=$Project" "--filter=name~sfumato-(kafka|scorer)" "--format=table(name,machineType.basename(),status,scheduling.provisioningModel)") }
